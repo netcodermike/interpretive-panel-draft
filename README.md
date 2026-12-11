@@ -12,7 +12,7 @@ Run the following command in this repository and open [localhost:8000](http://lo
 
     python -m http.server 8000
 
-Edit the sample text to draft your own panel. The count includes the headline, paragraphs and caption. The reading-time estimate uses 150 words per minute and the two panel widths give a quick way to compare line wrapping.
+Edit the sample text to draft your own panel. The count includes the headline, paragraphs and caption. The word budget meter includes a breakdown for the headline, panel text, and caption. Change the reading pace to update the estimate, or switch panel widths to compare line wrapping. The default pace is 150 words per minute.
 
 ## Verify
 

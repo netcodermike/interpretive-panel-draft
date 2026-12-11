@@ -14,3 +14,12 @@ test('reports over-budget text and validates the target', () => {
   assert.equal(draftPanel(payload, 20).remaining, -1);
   assert.throws(() => draftPanel(payload, 19));
 });
+
+test('word sections and a custom reading pace use the visible draft', () => {
+  const panel=draftPanel({title:'Ocean Clock',body:'A tide.\r\n \r\nAnother tide.',caption:'One note.'},20,120);
+  assert.deepEqual(panel.paragraphs,['A tide.','Another tide.']);
+  assert.deepEqual(panel.counts,{headline:2,body:4,caption:2});
+  assert.equal(panel.count,8);
+  assert.equal(panel.readingSeconds,4);
+  assert.throws(()=>draftPanel({title:'',body:'',caption:''},20,0),/reading pace/);
+});
